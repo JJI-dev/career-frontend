@@ -1,11 +1,12 @@
-// 📍 파일 경로: src/app/components/Footer.tsx
-
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-gray-200 bg-white">
+    <footer className="w-full border-t border-black/10">
       <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16 py-8">
-        <p className="text-sm text-gray-500 text-center">
-          Copyright 2025. Jjine All rights reserved.
+        <p
+          className="text-xs text-gray-400 text-center tracking-[-0.04em]"
+          style={{ letterSpacing: '-0.04em' }}
+        >
+          © COPYRIGHT 2026 JJI.WORKS ALL RIGHT RESERVED
         </p>
       </div>
     </footer>

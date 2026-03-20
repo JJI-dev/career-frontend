@@ -1,180 +1,164 @@
-// 📍 파일 경로: src/app/page.tsx
 'use client'
 
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-// Portfolio data - Featured projects
-const portfolioItems = [
-  {
-    id: '1',
-    title: 'E-commerce Platform Redesign',
-    category: 'UX/UI Design',
-    description: '사용자 경험을 개선한 이커머스 플랫폼 리디자인',
-    status: '완료 • 2024',
-    tech: ['Figma', 'React', 'TypeScript', 'User Research', 'Prototyping']
-  },
-  {
-    id: '2',
-    title: 'Mobile Banking App',
-    category: 'Mobile Design',
-    description: '직관적이고 안전한 모바일 뱅킹 애플리케이션',
-    status: '완료 • 2024',
-    tech: ['Mobile', 'Fintech', 'UX', 'Security', 'React Native']
-  },
-  {
-    id: '3',
-    title: 'Brand Identity System',
-    category: 'Branding',
-    description: '스타트업을 위한 브랜드 아이덴티티 시스템',
-    status: '완료 • 2023',
-    tech: ['Branding', 'Visual Identity', 'Guidelines', 'Logo Design']
-  },
-  {
-    id: '4',
-    title: 'Design System Library',
-    category: 'Design System',
-    description: '확장 가능한 디자인 시스템과 컴포넌트 라이브러리',
-    status: '완료 • 2023',
-    tech: ['Design System', 'Storybook', 'Components', 'Documentation']
-  }
-]
+import { projects } from './project/data/projects-content'
+
+const featuredProjects = projects.filter(p => p.featured).slice(0, 4)
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
-      
-      <div className="relative">
-        {/* Hero Section */}
-        <section className="px-8 md:px-12 lg:px-16 py-32">
+      {/* Hero Section */}
+      <section className="px-8 md:px-12 lg:px-16 pt-20 pb-16">
+        <div className="max-w-8xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-7xl mx-auto space-y-16"
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Main Title */}
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <p className="text-sm text-gray-500 tracking-wide">
-                  ¹ 현재는 여러 개의 프로젝트가 진행 중이며, 각각의 프로젝트는 독립적으로 개발되고 있습니다.
-                </p>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-light leading-tight text-gray-900">
-                  여러 프로젝트를<br />
-                  기획부터 출시까지<br />
-                  주도하고 있습니다
-                </h1>
-                <p>
-                  ² 기획, 디자인, 개발, 출시, 운영의 전체 과정을 다룰 수 있는 역량을 가지고 있습니다.
-                </p>
-                <p>
-                  ³ 복합적 디자인의 궁극적 목표는 사용자로부터 불편함이나 기능적인 제약 없이 효율적인 경험을 제공하는 것입니다.
-                </p>
-              </div>
-            </div>
+            {/* Main Headline — underline, no br */}
+            <h1
+              style={{
+                fontSize: 'clamp(48px, 6.5vw, 90px)',
+                fontWeight: 600,
+                letterSpacing: '-0.04em',
+                lineHeight: 1.15,
+                color: '#0a0a0a',
+                textDecoration: 'underline',
+                textDecorationThickness: '2px',
+                textUnderlineOffset: '6px',
+              }}
+              className="mb-10"
+            >
+              요구사항 정의부터 런칭·운영까지, 웹·앱 서비스 5개 프로젝트를 End-to-End로 리드한 PM입니다.
+            </h1>
 
-            {/* Introduction */}
-            <div className="space-y-6">
-              <h2 className="text-2xl md:text-3xl font-light text-gray-900">
-                안녕하세요, 진입니다
-              </h2>
-              <p className="text-lg text-gray-600 leading-relaxed max-w-3xl">
-                기획부터 개발, 출시, 운영, 개선까지 프로젝트 전 과정을 직접 주도하며 실무 경험을 쌓아왔습니다.
-                사용자 경험과 클라이언트 요구를 균형있게 고려한 프로젝트를 성공적으로 수행해왔습니다.
-              </p>
-            </div>
+            {/* Description */}
+            <p
+              style={{
+                fontSize: '24px',
+                fontWeight: 400,
+                letterSpacing: '-0.04em',
+                lineHeight: 1.7,
+                color: '#3a3a3a',
+                maxWidth: '1800px',
+              }}
+            >
+              웹 · 모바일 서비스 5건 이상의 End-to-End 라이프사이클 (기획-개발-출시-운영) 전반을 직접 주도하며
+              실질적인 PM 역량을 쌓았습니다. 프로젝트의 일정, 리소스, 품질 간의 트레이드오프를 종합적으로
+              조율하여 실행 가능한 최적의 개발 로드맵을 설계했으며, 이를 통해 복잡한 이해관계 속에서도 여러
+              차례의 안정적인 서비스 런칭을 성공적으로 리딩했습니다. 사용자 데이터를 분석하여 핵심 이탈
+              구간을 진단하고 UX/UI 개선안을 도출하여 서비스의 주요 지표 성장에 기여하는 것에 강점을
+              보유하고 있습니다. 또한, 해외 개발팀을 포함한 다양한 이해관계자들의 요구사항을 Jira · Figma
+              기반의 협업 시스템 내에서 명확히 구체화하고 프로젝트의 실행력과 효율을 극대화하는 데 능숙합니다.
+            </p>
           </motion.div>
-        </section>
+        </div>
+      </section>
 
-        {/* Featured Projects - 일정한 양옆 정렬 */}
-        <section className="px-8 md:px-12 lg:px-16 py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+      {/* Recent Projects */}
+      <section className="px-8 md:px-12 lg:px-16 py-16">
+        <div className="max-w-8xl mx-auto space-y-12">
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-7xl mx-auto space-y-16"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{
+              fontSize: '40px',
+              fontWeight: 500,
+              letterSpacing: '-0.04em',
+              color: '#0a0a0a',
+            }}
           >
-            <h2 className="text-2xl font-light text-gray-900">Recent Projects</h2>
-            
-            {/* 2x2 Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              {portfolioItems.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="group cursor-pointer hover-animate"
-                >
-                  <Link href={`/project/${project.id}`} className="block">
-                    {/* Project Image */}
-                    <div className="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden mb-8">
-                      <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                        <span className="text-gray-500 text-lg">
-                          {project.title}
-                        </span>
-                      </div>
-                    </div>
+            Recent Projects
+          </motion.h2>
 
-                    {/* Project Info - 텍스트 간격 다양화 */}
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-500">
-                          {project.status}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-gray-400 group-hover:text-black group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                      </div>
-                      
-                      {/* 제목과 소제목 간격 줄이기 */}
-                      <div className="space-y-1">
-                        <h3 className="text-xl font-medium group-hover:text-gray-600 transition-colors">
-                          {project.title}
-                        </h3>
-                        
-                        <p className="text-gray-500 text-sm">
-                          {project.category}
-                        </p>
-                      </div>
-                      
-                      {/* 설명과 기술 스택은 간격 넓게 */}
-                      <div className="space-y-4">
-                        <p className="text-gray-600 leading-relaxed text-sm">
-                          {project.description}
-                        </p>
-                        
-                        {/* About>Skill 영역과 동일한 태그 디자인 - 흰색 배경, 회색 테두리 */}
-                        <div className="flex flex-wrap gap-2">
-                          {project.tech.map((tech, techIndex) => (
-                            <span
-                              key={techIndex}
-                              className="px-3 py-1 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50 transition-colors"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="pt-8 text-center">
-              <Link
-                href="/project"
-                className="inline-flex items-center text-lg font-medium text-gray-900 hover:text-gray-600 transition-colors"
+          {/* 2×2 Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {featuredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 * index + 0.3 }}
+                className="group hover-animate cursor-pointer"
               >
-                모든 프로젝트 보기
-                <ArrowUpRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-          </motion.div>
-        </section>
+                <Link href={`/project/${project.id}`} className="block">
+                  {/* Thumbnail */}
+                  <div
+                    className="aspect-[4/3] rounded-xl overflow-hidden mb-6 project-image"
+                    style={{ background: '#f5f5f5', border: '1px solid #e8e8e8' }}
+                  >
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span
+                        style={{
+                          fontSize: '15px',
+                          color: '#aaa',
+                          letterSpacing: '-0.04em',
+                          fontWeight: 400,
+                        }}
+                      >
+                        {project.title}
+                      </span>
+                    </div>
+                  </div>
 
-        {/* Bottom Spacing */}
-        <div className="pb-16"></div>
-      </div>
+                  {/* Meta */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span
+                        style={{ fontSize: '13px', color: '#888', letterSpacing: '-0.04em' }}
+                      >
+                        {project.category} · {project.year}
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-gray-400 group-hover:text-black group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
+                      />
+                    </div>
+                    <h3
+                      style={{
+                        fontSize: '20px',
+                        fontWeight: 500,
+                        letterSpacing: '-0.04em',
+                        color: '#0a0a0a',
+                      }}
+                      className="group-hover:text-gray-500 transition-colors"
+                    >
+                      {project.title}
+                    </h3>
+                    <p
+                      style={{ fontSize: '14px', color: '#666', letterSpacing: '-0.04em', lineHeight: 1.7 }}
+                    >
+                      {project.excerpt}
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {project.tags.slice(0, 4).map((tag, ti) => (
+                        <span key={ti} className="tag">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* View All */}
+          <div className="pt-4 text-center">
+            <Link
+              href="/project"
+              className="inline-flex items-center gap-2 text-black hover:opacity-60 transition-opacity"
+              style={{ fontSize: '16px', fontWeight: 500, letterSpacing: '-0.04em' }}
+            >
+              모든 프로젝트 보기
+              <ArrowUpRight className="h-4 w-4 text-black" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="pb-20" />
     </div>
   )
 }

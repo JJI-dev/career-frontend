@@ -1,11 +1,10 @@
-// 📍 파일 경로: src/app/project/data/projects-content.ts
-
 export interface Project {
   id: string
   title: string
   description: string
   excerpt: string
-  category: string
+  category: 'Web' | 'Mobile' | 'Design'
+  client?: string
   year: string
   duration: string
   team: string[]
@@ -19,143 +18,72 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: '1',
-    title: 'E-commerce Platform Redesign',
-    description: '사용자 경험을 개선한 이커머스 플랫폼 리디자인 프로젝트',
-    excerpt: '복잡한 이커머스 플랫폼을 사용자 중심으로 재설계하여 전환율을 35% 향상시킨 프로젝트입니다.',
-    category: 'UX/UI Design',
+    title: 'SmileMe (이모티콘 제작 플랫폼)',
+    description: '다날엔터테인먼트와의 협업으로 진행된 이모티콘 제작 및 판매 플랫폼',
+    excerpt: '뷰티카메라 SDK와 AI 감정분석 기술을 활용한 차별화된 UX 구현, 사용자 전환율 22.1% 향상 및 클라이언트 MOU 체결 성공.',
+    category: 'Mobile',
+    client: '(주) 브릭메이트',
     year: '2024',
-    duration: '3개월',
-    team: ['UX Designer', 'Frontend Developer', 'Product Manager'],
-    tags: ['Figma', 'React', 'TypeScript', 'User Research', 'Prototyping'],
-    images: ['/images/project-1-hero.jpg', '/images/project-1-process.jpg'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com/example/project',
+    duration: '12개월',
+    team: ['Project Manager', 'iOS Developer', 'Android Developer', 'Backend Developer'],
+    tags: ['Mobile', 'Admin', 'AI', 'UX', 'Jira', 'Figma'],
+    images: [],
     featured: true,
   },
   {
     id: '2',
-    title: 'Mobile Banking App',
-    description: '직관적이고 안전한 모바일 뱅킹 애플리케이션 디자인',
-    excerpt: '복잡한 금융 서비스를 간단하고 안전하게 만든 차세대 모바일 뱅킹 앱입니다.',
-    category: 'Mobile Design',
-    year: '2024',
-    duration: '4개월',
-    team: ['Mobile Designer', 'iOS Developer', 'Android Developer', 'Security Expert'],
-    tags: ['Mobile', 'Fintech', 'UX', 'Security', 'React Native'],
-    images: ['/images/project-2-hero.jpg', '/images/project-2-screens.jpg'],
-    liveUrl: 'https://app.example.com',
+    title: 'Remaker (명품 리폼/수선 중개 플랫폼)',
+    description: '프리미엄 중고 명품 리폼 서비스와 전문 마스터를 연결하는 모바일 플랫폼',
+    excerpt: '카카오 알림톡 API 연동을 통한 실시간 알림 시스템 구축, 사용자 재의뢰율 12.3% 향상.',
+    category: 'Mobile',
+    client: '(주) 브릭메이트',
+    year: '2023',
+    duration: '8개월',
+    team: ['Project Manager', 'iOS Developer', 'Android Developer'],
+    tags: ['Mobile', 'Admin', 'Fintech', 'React Native', 'Kakao API'],
+    images: [],
     featured: true,
   },
   {
     id: '3',
-    title: 'Brand Identity System',
-    description: '스타트업을 위한 일관성 있는 브랜드 아이덴티티 시스템 구축',
-    excerpt: '브랜드의 핵심 가치를 시각적으로 표현한 포괄적인 아이덴티티 시스템입니다.',
-    category: 'Branding',
+    title: '밀당365 (혈당 관리 플랫폼)',
+    description: '당뇨병 환자를 위한 혈당 관리 및 건강 정보 제공 모바일 앱',
+    excerpt: '이벤트 참여율 6%에서 48%로 대폭 개선, Google Analytics 기반 MAU 1천 명 이상 달성.',
+    category: 'Mobile',
+    client: '(주) 브릭메이트',
     year: '2023',
-    duration: '2개월',
-    team: ['Brand Designer', 'Graphic Designer', 'Marketing Manager'],
-    tags: ['Branding', 'Visual Identity', 'Guidelines', 'Logo Design'],
-    images: ['/images/project-3-hero.jpg'],
+    duration: '6개월',
+    team: ['Project Manager', 'iOS Developer', 'Backend Developer'],
+    tags: ['Mobile', 'Admin', 'Healthcare', 'Google Analytics', 'UX'],
+    images: [],
     featured: false,
   },
   {
     id: '4',
-    title: 'Design System Library',
-    description: '확장 가능한 디자인 시스템과 컴포넌트 라이브러리 개발',
-    excerpt: '개발 효율성과 디자인 일관성을 위한 포괄적인 디자인 시스템입니다.',
-    category: 'Design System',
-    year: '2023',
-    duration: '5개월',
-    team: ['Design System Lead', 'Frontend Developer', 'UX Designer'],
-    tags: ['Design System', 'Storybook', 'Components', 'Documentation'],
-    images: ['/images/project-4-hero.jpg'],
+    title: 'TMF (Time Management Framework)',
+    description: '개인 업무 스케줄링 툴 — GTD 기반 UX 플로우 및 UI 구조 설계',
+    excerpt: 'Inbox – Planning Desk – Calendar – Archive 단계로 서비스 플로우를 정의한 개인 생산성 도구.',
+    category: 'Web',
+    year: '2024',
+    duration: '2개월',
+    team: ['Solo'],
+    tags: ['Web', 'GTD', 'Productivity', 'Figma', 'React'],
+    images: [],
     featured: false,
   },
-  {
-    id: '5',
-    title: 'Healthcare Dashboard',
-    description: '의료진을 위한 직관적인 환자 관리 대시보드 설계',
-    excerpt: '복잡한 의료 데이터를 한눈에 파악할 수 있는 직관적인 대시보드입니다.',
-    category: 'Dashboard Design',
-    year: '2023',
-    duration: '3개월',
-    team: ['UX Designer', 'Data Analyst', 'Healthcare Expert'],
-    tags: ['Healthcare', 'Dashboard', 'Data Visualization', 'UX Research'],
-    images: ['/images/project-5-hero.jpg'],
-    featured: false,
-  },
-  {
-    id: '6',
-    title: 'Educational Platform',
-    description: '온라인 학습을 위한 인터랙티브 교육 플랫폼 개발',
-    excerpt: '학습자 중심의 맞춤형 교육 경험을 제공하는 온라인 플랫폼입니다.',
-    category: 'EdTech',
-    year: '2022',
-    duration: '6개월',
-    team: ['Product Designer', 'Full-stack Developer', 'Education Specialist'],
-    tags: ['Education', 'Interactive', 'Learning', 'Gamification'],
-    images: ['/images/project-6-hero.jpg'],
-    featured: false,
-  }
 ]
 
-// 헬퍼 함수들
 export function getProject(id: string): Project | undefined {
-  return projects.find(project => project.id === id)
+  return projects.find(p => p.id === id)
 }
+export function getAllProjects(): Project[] { return projects }
+export function getFeaturedProjects(): Project[] { return projects.filter(p => p.featured) }
+export function getAllProjectIds() { return projects.map(p => ({ id: p.id })) }
 
-export function getAllProjects(): Project[] {
-  return projects
-}
-
-export function getFeaturedProjects(): Project[] {
-  return projects.filter(project => project.featured)
-}
-
-export function getProjectsByCategory(category: string): Project[] {
-  if (category === 'All') return projects
-  return projects.filter(project => project.category === category)
-}
-
-export function getAllCategories(): string[] {
-  const uniqueCategories = new Set(projects.map(project => project.category))
-  const categories = ['All', ...Array.from(uniqueCategories)]
-  return categories
-}
-
-// 정적 빌드를 위한 프로젝트 ID 목록 반환
-export function getAllProjectIds() {
-  return projects.map(project => ({ id: project.id }))
-}
-
-// 마크다운 파일에서 프로젝트 콘텐츠를 가져오는 함수 (클라이언트용)
 export async function getProjectContent(id: string): Promise<string> {
   try {
-    // 클라이언트에서 public 폴더의 마크다운 파일을 fetch로 가져오기
-    const response = await fetch(`/content/projects/project-${id}.md`)
-    if (!response.ok) {
-      return '프로젝트 내용을 찾을 수 없습니다.'
-    }
-    
-    const content = await response.text()
-    return content
-  } catch (error) {
-    console.error(`Error reading project ${id}:`, error)
-    return '프로젝트 내용을 불러올 수 없습니다.'
-  }
-}
-
-// 마크다운 파일에서 메타데이터도 함께 가져오는 함수 (옵션)
-export async function getProjectWithContent(id: string): Promise<(Project & { content: string }) | null> {
-  try {
-    const project = getProject(id)
-    if (!project) return null
-    
-    const content = await getProjectContent(id)
-    return { ...project, content }
-  } catch (error) {
-    console.error(`Error getting project with content ${id}:`, error)
-    return null
-  }
+    const res = await fetch(`/content/projects/project-${id}.md`)
+    if (!res.ok) return ''
+    return res.text()
+  } catch { return '' }
 }
