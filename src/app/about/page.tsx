@@ -106,7 +106,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       <div className="px-8 md:px-12 lg:px-16 pt-20 pb-32">
-        <div className="max-w-6xl mx-auto space-y-24">
+        <div className="max-w-8xl mx-auto space-y-24">
 
           {/* KR / EN download */}
           <motion.div {...fadeProp(0)} className="flex items-center justify-center gap-10 pt-4">
