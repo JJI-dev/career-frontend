@@ -5,14 +5,14 @@ import Footer from './components/Footer'
 import CursorAnimation from './components/CursorAnimation'
 
 export const metadata: Metadata = {
-  title: 'Jo yejin - Product Manager & UX Designer',
+  title: 'Jo yejin — Product Manager & UX Designer',
   description: '프로덕트 매니저이자 UX/UI 디자이너 조예진의 포트폴리오입니다.',
   keywords: ['Product Manager', 'UX Designer', 'UI Designer', '프로덕트 매니저'],
   authors: [{ name: 'Jo yejin' }],
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
-    title: 'Jo yejin - Product Manager & UX Designer',
+    title: 'Jo yejin — Product Manager',
     description: '프로덕트 매니저이자 UX/UI 디자이너 조예진의 포트폴리오입니다.',
     siteName: 'Jo yejin Portfolio',
   },
