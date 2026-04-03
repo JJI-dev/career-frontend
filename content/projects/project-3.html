@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mildang365 Content</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', sans-serif; color: #111; background: transparent; letter-spacing: -0.03em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .section-pad { padding: clamp(120px, 20vh, 250px) 24px; }
+  .section-pad-sm { padding: clamp(80px, 12vh, 150px) 24px; }
+
+  .text-center { text-align: center; }
+  .label { font-size: 15px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; display: block; }
+  .title-lg { font-size: clamp(48px, 7vw, 110px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 40px; word-break: keep-all; }
+  .title-md { font-size: clamp(36px, 4.5vw, 64px); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; margin-bottom: 24px; word-break: keep-all; }
+  .desc-lg { font-size: clamp(20px, 2.5vw, 32px); line-height: 1.6; color: #444; font-weight: 400; word-break: keep-all; margin: 0 auto; max-width: 1000px; }
+  .desc-md { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.7; color: #666; word-break: keep-all; }
+
+  .img-full { width: 100%; aspect-ratio: 21/9; max-height: 700px; background: #f2f2f2; display: flex; align-items: center; justify-content: center; border-radius: 24px; overflow: hidden; position: relative; }
+  .img-box { width: 100%; aspect-ratio: 3/4; background: #f2f2f2; border-radius: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .img-placeholder-text { font-size: 20px; font-weight: 500; color: #bbb; letter-spacing: 0.05em; }
+
+  .split-sticky { display: grid; grid-template-columns: 5fr 5fr; gap: 100px; align-items: center; }
+
+  .big-list { counter-reset: custom-counter; display: flex; flex-direction: column; gap: 60px; margin-top: 80px; }
+  .big-list li { position: relative; padding-left: 100px; }
+  .big-list li::before { counter-increment: custom-counter; content: "0" counter(custom-counter); position: absolute; left: 0; top: -10px; font-size: 48px; color: #ddd; font-weight: 800; letter-spacing: -0.05em; }
+  .big-list h4 { font-size: 32px; font-weight: 700; margin-bottom: 16px; color: #111; letter-spacing: -0.04em; }
+
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 2px solid #111; padding-top: 80px; margin-top: 80px; }
+  .metric-val { font-size: clamp(80px, 9vw, 150px); font-weight: 800; line-height: 1; margin-bottom: 20px; letter-spacing: -0.05em; }
+  .metric-name { font-size: 22px; font-weight: 600; color: #666; }
+
+  .reveal { opacity: 0; transform: translateY(80px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .d-1 { transition-delay: 0.15s; }
+
+  @media (max-width: 1024px) {
+    .split-sticky { grid-template-columns: 1fr; gap: 60px; }
+    .metrics { grid-template-columns: 1fr; gap: 60px; padding-top: 60px; }
+    .img-full { aspect-ratio: 16/10; border-radius: 16px; }
+    .big-list li { padding-left: 60px; }
+    .big-list li::before { font-size: 32px; top: 0; }
+    .big-list h4 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container section-pad text-center reveal">
+  <span class="label">01. Overview</span>
+  <h2 class="title-lg">단순한 앱을 넘어,<br>일상의 루틴이 되다</h2>
+  <p class="desc-lg">
+    30~60대를 타겟으로 한 당뇨·혈당 목표 달성 모바일 서비스입니다.<br>산재된 파편화된 건강 정보를 모으고, GA 데이터 기반의 '행동 유도 UX'를 이식하여 사용자의 스스로 건강 관리를 습관화하도록 총괄 리딩했습니다. [cite: 469, 471, 552]
+  </p>
+</div>
+
+<div class="container section-pad-sm reveal d-1">
+  <div class="img-full">
+    <span class="img-placeholder-text">[ Image : Mildang365 App Hero ]</span>
+  </div>
+</div>
+
+<div class="container section-pad split-sticky">
+  <div class="reveal">
+    <span class="label">02. Data Driven</span>
+    <h2 class="title-md">낮은 지속률의 원인을<br>데이터(GA)에서 찾다</h2>
+    <p class="desc-md">Google Analytics 세션 및 이벤트 클릭 히트맵을 분석한 결과, 건강 관리 앱 특유의 '정형성 부재'와 '파편화된 정보'가 짧은 체류 시간과 이탈의 핵심 원인임을 파악했습니다. [cite: 585, 586, 592] 약 복용 및 식사 타이밍을 놓치는 페인 포인트를 해결하기 위해 맞춤 알림 플로우를 고안했습니다. [cite: 564]</p>
+    
+    <ul class="big-list">
+      <li>
+        <h4>맞춤형 타이머 알림 도입</h4>
+        <p class="desc-md">일괄적인 푸시가 아닌, 사용자가 자신의 생활 리듬에 맞춰 아침/저녁, 요일별 리마인더를 세분화하여 설정하는 '개인화 알림 로직'을 구축했습니다. [cite: 579, 580, 594]</p>
+      </li>
+      <li>
+        <h4>닥터 한 줄 콘텐츠와 보상 루프</h4>
+        <p class="desc-md">단순 알람에 그치지 않고, 알람 확인(기록) 직후 '닥터 한 줄' 건강 팁 등 연관 콘텐츠를 즉시 노출시켜 '목표 달성 → 콘텐츠 소비'라는 체류시간 증가 루프를 설계했습니다. [cite: 587, 588]</p>
+      </li>
+    </ul>
+  </div>
+  <div class="img-box reveal d-1" style="height: 100%;">
+    <span class="img-placeholder-text">[ Image : Timer & GA Dashboard UI ]</span>
+  </div>
+</div>
+
+<div class="container section-pad reveal">
+  <span class="label text-center">03. Impact</span>
+  <h2 class="title-lg text-center">행동 기반 UX가 이끌어낸<br>놀라운 잔존율의 궤적</h2>
+  <div class="metrics">
+    <div>
+      <div class="metric-val">+58%</div>
+      <div class="metric-name">타이머 알림 설정 완료율</div>
+    </div>
+    <div>
+      <div class="metric-val">+24.7%</div>
+      <div class="metric-name">이벤트 페이지 방문율 상승</div>
+    </div>
+    <div>
+      <div class="metric-val">1만 명</div>
+      <div class="metric-name">누적 다운로드 달성 (MAU 1천 돌파)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  (function() {
+    var wrapper = document.createElement('div');
+    wrapper.style.cssText = 'width: 100%; overflow: hidden; padding-bottom: 60px;';
+    var childNodes = Array.from(document.body.childNodes);
+    var currentScript = document.currentScript || childNodes[childNodes.length - 1];
+    childNodes.forEach(function(node) { if (node !== currentScript && node.tagName !== 'STYLE') wrapper.appendChild(node); });
+    document.body.insertBefore(wrapper, currentScript);
+    var lastH = 0;
+    function checkHeight() {
+      var h = wrapper.offsetHeight; 
+      if (Math.abs(h - lastH) > 5) { lastH = h; window.parent.postMessage({type:'resize', height: h}, '*'); }
+    }
+    var ro = new ResizeObserver(checkHeight); ro.observe(wrapper); window.addEventListener('load', checkHeight); setTimeout(checkHeight, 500); 
+  })();
+</script>
+</body>
+</html>

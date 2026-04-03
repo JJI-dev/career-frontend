@@ -7,6 +7,8 @@ export interface Article {
   readTime: string
   tags: string[]
   featured: boolean
+  thumbnail?: string    
+  coverImage?: string
 }
 
 export const articles: Article[] = [
@@ -19,26 +21,8 @@ export const articles: Article[] = [
     readTime: '5분',
     tags: ['UI', 'UI UX'],
     featured: true,
-  },
-  {
-    id: '2',
-    title: 'React와 TypeScript로 컴포넌트 설계하기',
-    excerpt: '재사용 가능하고 유지보수하기 쉬운 React 컴포넌트를 TypeScript와 함께 설계하는 모범 사례를 소개합니다.',
-    category: 'Web',
-    date: '2025-11-20',
-    readTime: '8분',
-    tags: ['React', 'TypeScript'],
-    featured: true,
-  },
-  {
-    id: '3',
-    title: '자유도와 안정성을 동시에 잡는 방법: 샐러드게임 DSL',
-    excerpt: '게임 기획자와 개발자 사이의 간극을 줄이는 DSL 설계 경험을 공유합니다.',
-    category: 'Mobile',
-    date: '2025-10-05',
-    readTime: '6분',
-    tags: ['Mobile', 'DSL', '#추천'],
-    featured: false,
+    thumbnail: '', 
+    coverImage: ''
   },
 ]
 

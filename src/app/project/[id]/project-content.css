@@ -1,0 +1,51 @@
+/* app/project/[id]/project-content.css */
+
+
+.project-layout * { box-sizing: border-box; }
+.project-layout { font-family: 'Pretendard', sans-serif; color: #111; letter-spacing: -0.04em; -webkit-font-smoothing: antialiased; }
+
+/* Spacing & Layout */
+.project-layout .section-pad { padding: clamp(120px, 20vh, 250px) 24px; }
+.project-layout .section-pad-sm { padding: clamp(80px, 12vh, 150px) 24px; }
+
+/* Typography */
+.project-layout .text-center { text-align: center; }
+.project-layout .label { font-size: 15px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; display: block; }
+.project-layout .title-lg { font-size: clamp(48px, 7vw, 110px); font-weight: 700; line-height: 1.15; margin-bottom: 40px; word-break: keep-all; }
+.project-layout .title-md { font-size: clamp(36px, 4.5vw, 64px); font-weight: 700; line-height: 1.25; margin-bottom: 24px; word-break: keep-all; }
+.project-layout .desc-lg { font-size: clamp(20px, 2.5vw, 32px); line-height: 1.6; color: #444; font-weight: 400; word-break: keep-all; margin: 0 auto; max-width: 1000px; display: block; }
+.project-layout .desc-md { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.7; color: #666; word-break: keep-all; display: block; }
+
+/* Images & Placeholders */
+.project-layout .img-full { width: 100%; aspect-ratio: 21/9; max-height: 700px; background-color: #f2f2f2; display: flex; align-items: center; justify-content: center; border-radius: 24px; overflow: hidden; position: relative; }
+.project-layout .img-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.project-layout .img-box { width: 100%; aspect-ratio: 1/1; background-color: #f2f2f2; border-radius: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.project-layout .img-placeholder-text { font-size: 20px; font-weight: 500; color: #bbb; letter-spacing: 0.05em; text-align: center; padding: 0 16px; z-index: 10; }
+
+/* Split Layout */
+.project-layout .split-sticky { display: grid; grid-template-columns: 4.5fr 5.5fr; gap: 80px; align-items: start; }
+.project-layout .sticky-wrap { position: sticky; top: 80px; }
+.project-layout .card-wrap { display: flex; flex-direction: column; gap: 80px; }
+
+/* Metrics */
+.project-layout .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 2px solid #111; padding-top: 80px; margin-top: 80px; }
+.project-layout .metric-val { font-size: clamp(80px, 9vw, 150px); font-weight: 800; line-height: 1; margin-bottom: 20px; letter-spacing: -0.05em; }
+.project-layout .metric-name { font-size: 22px; font-weight: 600; color: #666; }
+
+/* ✨ 레퍼런스 사이트급 우아한 스크롤 애니메이션 세팅 */
+.project-layout .reveal { 
+  opacity: 0; 
+  transform: translateY(60px); 
+  transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); 
+}
+.project-layout .reveal.active { opacity: 1; transform: translateY(0); }
+.project-layout .d-1 { transition-delay: 0.15s; }
+.project-layout .d-2 { transition-delay: 0.3s; }
+
+@media (max-width: 1024px) {
+  .project-layout .split-sticky { grid-template-columns: 1fr; gap: 60px; }
+  .project-layout .sticky-wrap { position: relative; top: 0; }
+  .project-layout .metrics { grid-template-columns: 1fr; gap: 60px; padding-top: 60px; }
+  .project-layout .img-full { aspect-ratio: 16/10; border-radius: 16px; }
+  .project-layout .img-grid-2 { grid-template-columns: 1fr; }
+}

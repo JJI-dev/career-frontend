@@ -1,133 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmileMe Content</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', sans-serif; color: #111; background: transparent; letter-spacing: -0.03em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
----
-title: "Dacon Inc."
-category: "UI/UX"
-year: "2024"
-description: "AI 데이터 사이언스 대회 플랫폼의 사용자 경험을 개선한 프로젝트"
-tech: "React, TypeScript, Figma"
-status: "Completed"
-featured: true
-client: "Dacon Inc."
-role: "Lead UX Designer"
-team: "UX Designer, Frontend Developer, Product Manager"
-duration: "3개월"
-excerpt: "AI 데이터 사이언스 대회 플랫폼의 사용자 경험을 개선하여 참여율을 35% 향상시킨 프로젝트입니다."
----
+  /* Spacing & Layout */
+  /* .container { max-width: 1440px; margin: 0 auto; padding: 0 24px; } */
+  .section-pad { padding: clamp(120px, 20vh, 250px) 24px; }
+  .section-pad-sm { padding: clamp(80px, 12vh, 150px) 24px; }
 
-# 프로젝트 개요
+  /* Typography */
+  .text-center { text-align: center; }
+  .label { font-size: 15px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; display: block; }
+  .title-lg { font-size: clamp(48px, 7vw, 110px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 40px; word-break: keep-all; }
+  .title-md { font-size: clamp(36px, 4.5vw, 64px); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; margin-bottom: 24px; word-break: keep-all; }
+  .desc-lg { font-size: clamp(20px, 2.5vw, 32px); line-height: 1.6; color: #444; font-weight: 400; word-break: keep-all; margin: 0 auto; max-width: 1000px; }
+  .desc-md { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.7; color: #666; word-break: keep-all; }
 
-Dacon은 국내 최대 AI 데이터 사이언스 대회 플랫폼으로, 다양한 데이터 분석 경진대회를 개최하는 서비스입니다. 기존 플랫폼의 복잡한 UI/UX로 인해 신규 사용자의 진입 장벽이 높았고, 이를 해결하기 위한 전면적인 리디자인 프로젝트를 진행했습니다.
+  /* Images */
+  .img-full { width: 100%; aspect-ratio: 21/9; max-height: 700px; background: #f2f2f2; display: flex; align-items: center; justify-content: center; border-radius: 24px; overflow: hidden; position: relative; }
+  .img-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .img-box { width: 100%; aspect-ratio: 1/1; background: #f2f2f2; border-radius: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .img-placeholder-text { font-size: 20px; font-weight: 500; color: #bbb; letter-spacing: 0.05em; }
 
-## 문제 정의
+  /* Split Layout */
+  .split-sticky { display: grid; grid-template-columns: 4.5fr 5.5fr; gap: 80px; align-items: start; }
+  .sticky-wrap { position: sticky; top: 80px; }
+  .card-wrap { display: flex; flex-direction: column; gap: 80px; }
 
-### 주요 Pain Points
-- 복잡한 대회 참여 프로세스
-- 일관성 없는 정보 구조
-- 모바일 환경에서의 낮은 사용성
-- 신규 사용자를 위한 가이드 부족
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 2px solid #111; padding-top: 80px; margin-top: 80px; }
+  .metric-val { font-size: clamp(80px, 9vw, 150px); font-weight: 800; line-height: 1; margin-bottom: 20px; letter-spacing: -0.05em; }
+  .metric-name { font-size: 22px; font-weight: 600; color: #666; }
 
-## 해결 과정
+  /* Animation */
+  .reveal { opacity: 0; transform: translateY(80px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .d-1 { transition-delay: 0.15s; }
+  .d-2 { transition-delay: 0.3s; }
 
-### 1. 사용자 리서치
-기존 사용자 20명과의 심층 인터뷰를 통해 실제 사용 패턴과 불편사항을 파악했습니다.
+  @media (max-width: 1024px) {
+    .split-sticky { grid-template-columns: 1fr; gap: 60px; }
+    .sticky-wrap { position: relative; top: 0; }
+    .metrics { grid-template-columns: 1fr; gap: 60px; padding-top: 60px; }
+    .img-full { aspect-ratio: 16/10; border-radius: 16px; }
+    .img-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
 
-### 2. 정보 구조 재설계
-사용자 여정을 기반으로 새로운 IA(Information Architecture)를 설계했습니다.
+<div class="container section-pad text-center reveal">
+  <span class="label">01. Overview</span>
+  <h2 class="title-lg">누구나 창작자가 되는<br>새로운 생태계의 시작</h2>
+  <p class="desc-lg">
+    다날엔터테인먼트와 협업한 이모티콘 제작 및 수익화 플랫폼입니다. 바누바(Banuba) SDK 뷰티 카메라와 AI 기반 7가지 감정 추천 기능을 접목하여 전문 툴 없이도 고품질 이모티콘을 손쉽게 제작하고 마켓에 업로드할 수 있는 환경을 구축했습니다.
+  </p>
+</div>
 
-### 3. 프로토타이핑 및 테스트
-Figma를 활용한 고해상도 프로토타입을 제작하고 반복적인 사용자 테스트를 진행했습니다.
+<div class="container section-pad-sm reveal d-1">
+  <div class="img-full">
+    <span class="img-placeholder-text">[ Image : SmileMe Service Overview / Banuba SDK UI ]</span>
+  </div>
+</div>
 
-## 주요 성과
+<div class="container section-pad split-sticky">
+  <div class="sticky-wrap reveal">
+    <span class="label">02. The Challenge</span>
+    <h2 class="title-md">기록이 부재한 프로젝트,<br>그리고 높은 이탈률</h2>
+  </div>
+  <div class="card-wrap">
+    <div class="reveal d-1">
+      <h3 class="title-md" style="font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 20px;">Zero-Base Start</h3>
+      <p class="desc-md">입사 직후 인수인계 문서가 전무한 상태에서 프로젝트를 이관받았습니다. 요구사항은 잦은 변경으로 지연 위험이 컸으며, 사내 베트남 개발사와의 번역 커뮤니케이션 구조로 인해 의사소통 오류가 빈번하게 발생하는 위기 상황이었습니다.</p>
+    </div>
+    <div class="reveal d-2">
+      <h3 class="title-md" style="font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 20px;">UX Bottleneck</h3>
+      <p class="desc-md">베타 운영 데이터를 분석한 결과, 제작 완료 후 업로드로 이어지는 전환율이 30% 미만이었습니다. 업로드 과정에서 평균 1분 이상의 이탈이 발생했으며, 직관적이지 않은 프로세스와 피드백 부재가 창작 동기를 꺾고 있었습니다.</p>
+    </div>
+  </div>
+</div>
 
-**참여율 35% 향상**: 새로운 대회 참여 플로우 도입
-**모바일 사용성 45% 개선**: 반응형 디자인 최적화  
-**신규 사용자 유입 25% 증가**: 온보딩 프로세스 개선
+<div class="container section-pad-sm img-grid-2">
+  <div class="img-box reveal"><span class="img-placeholder-text">[ Image : Jira & Figma Workflow ]</span></div>
+  <div class="img-box reveal d-1"><span class="img-placeholder-text">[ Image : User Journey Map Before/After ]</span></div>
+</div>
 
-## 기술적 도전
+<div class="container section-pad split-sticky">
+  <div class="sticky-wrap reveal">
+    <span class="label">03. Strategy</span>
+    <h2 class="title-md">시스템을 정립하고<br>사용자 여정을 압축하다</h2>
+  </div>
+  <div class="card-wrap">
+    <div class="reveal d-1">
+      <p class="desc-lg" style="margin-bottom: 60px; font-size: clamp(22px, 2vw, 28px);">"제작 프로세스를 단순화하고, Jira 기반의 글로벌 스크럼을 구축한다."</p>
+      <p class="desc-md mb-8">Figma를 기반으로 제작 플로우를 시각화하여 업로드까지의 전환 뎁스를 최소화했습니다. 동시에 베트남 개발팀과의 커뮤니케이션 리스크를 줄이기 위해 Jira와 Notion 기반의 표준화된 워크플로우를 도입하고, '스테이징 서버'를 구축하여 배포 리스크를 극적으로 낮췄습니다.</p>
+      <div class="img-box" style="aspect-ratio: 16/10; border-radius: 24px;">
+        <span class="img-placeholder-text">[ Image : Staging Server Architecture ]</span>
+      </div>
+    </div>
+  </div>
+</div>
 
-이 프로젝트에서 가장 큰 도전은 기존 시스템과의 호환성을 유지하면서도 완전히 새로운 사용자 경험을 구현하는 것이었습니다.
+<div class="container section-pad reveal">
+  <span class="label text-center">04. Impact</span>
+  <h2 class="title-lg text-center">한계를 넘은 협업이<br>만들어낸 비즈니스 성과</h2>
+  
+  <div class="metrics">
+    <div>
+      <div class="metric-val">-30%</div>
+      <div class="metric-name">회의 및 커뮤니케이션 시간 단축</div>
+    </div>
+    <div>
+      <div class="metric-val">-15%</div>
+      <div class="metric-name">QA 오류율 감소 및 안정화</div>
+    </div>
+    <div>
+      <div class="metric-val">MOU</div>
+      <div class="metric-name">클라이언트 2차 계약 및 제휴 체결</div>
+    </div>
+  </div>
+</div>
 
+<script>
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-
-# 📁 src/app/project/data/content/project-2.md
----
-title: "Pick & Play"
-category: "Branding, UI/UX"
-year: "2024"
-description: "모바일 게임 큐레이션 서비스의 브랜딩과 앱 디자인"
-tech: "React Native, Node.js"
-status: "In Progress"
-featured: true
-client: "스타트업"
-role: "Brand Designer, UX Designer"
-team: "Brand Designer, UX Designer, Developer"
-duration: "4개월"
-excerpt: "게임 발견의 새로운 경험을 제공하는 모바일 큐레이션 서비스입니다."
----
-
-# 프로젝트 개요
-
-Pick & Play는 사용자의 취향에 맞는 모바일 게임을 추천해주는 큐레이션 서비스입니다. 단순한 게임 리스트가 아닌, 개인화된 게임 발견 경험을 제공하는 것이 목표였습니다.
-
-## 브랜딩 전략
-
-### 핵심 컨셉
-- **발견의 즐거움**: 새로운 게임을 찾는 재미
-- **개인화**: 나만을 위한 추천
-- **커뮤니티**: 게이머들과의 소통
-
-### 시각적 아이덴티티
-밝고 에너지 넘치는 색상으로 게임의 즐거움을 표현했습니다.
-
-## UX 설계
-
-### 주요 기능
-- AI 기반 게임 추천
-- 개인 취향 분석
-- 소셜 기능 (리뷰, 평점)
-- 게임 플레이 타임 추적
-
----
-
-# 📁 src/app/article/data/content/article-1.md
----
-title: "시각 정보를 소리로 번역하는 법 - 시각장애인을 위한 음성 인증"
-category: "디자인"
-date: "2025-07-18"
-readTime: "5분"
-tags: ["접근성", "UX", "음성인증", "포용적디자인"]
-featured: true
-author: "유니버셜디자인팀"
-coverImage: "/images/article-covers/voice-auth.jpg"
-excerpt: "프로그래스 바 같은 시각적인 정보를 어떻게 소리로 잘 전달할 수 있을까요? 시각장애인을 위한 사용 경험을 설계할 때 고려해야 할 지점을 알려드릴게요."
----
-
-# 시각 정보를 소리로 번역하는 법
-
-프로그래스 바 같은 시각적인 정보를 어떻게 소리로 잘 전달할 수 있을까요? 시각장애인을 위한 사용 경험을 설계할 때 고려해야 할 지점을 알려드릴게요.
-
-## 접근성의 중요성
-
-웹과 모바일 애플리케이션에서 시각적 정보는 대부분의 사용자에게 직관적이고 빠른 이해를 제공합니다. 하지만 시각장애가 있는 사용자들은 이러한 정보에 접근하기 어려울 수 있습니다.
-
-### 주요 고려사항
-
-**진행률 표시**: 단순히 "50%" 라고 말하는 것보다 "절반 정도 완료되었습니다"와 같은 자연스러운 표현이 더 이해하기 쉽습니다.
-
-**상태 변화**: 프로세스의 각 단계마다 명확한 음성 피드백을 제공해야 합니다.
-
-## 실제 구현 방법
-
-### 1. 음성 패턴 설계
-- 일관된 톤과 속도 유지
-- 중요한 정보는 반복 제공
-- 단계별 안내 메시지
-
-### 2. 사운드 디자인
-- 성공/실패에 대한 구별되는 소리
-- 진행 상황을 나타내는 리듬감
-- 주의 집중을 위한 적절한 볼륨
-
-## 마무리
-
-포용적 디자인은 특정 그룹만을 위한 것이 아닙니다. 모든 사용자가 더 나은 경험을 할 수 있도록 도와주는 설계 철학입니다.
+  (function() {
+    var wrapper = document.createElement('div');
+    wrapper.style.cssText = 'width: 100%; overflow: hidden; padding-bottom: 60px;';
+    var childNodes = Array.from(document.body.childNodes);
+    var currentScript = document.currentScript || childNodes[childNodes.length - 1];
+    childNodes.forEach(function(node) { if (node !== currentScript && node.tagName !== 'STYLE') wrapper.appendChild(node); });
+    document.body.insertBefore(wrapper, currentScript);
+    var lastH = 0;
+    function checkHeight() {
+      var h = wrapper.offsetHeight; 
+      if (Math.abs(h - lastH) > 5) { lastH = h; window.parent.postMessage({type:'resize', height: h}, '*'); }
+    }
+    var ro = new ResizeObserver(checkHeight); ro.observe(wrapper); window.addEventListener('load', checkHeight); setTimeout(checkHeight, 500); 
+  })();
+</script>
+</body>
+</html>

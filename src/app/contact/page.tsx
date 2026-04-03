@@ -5,10 +5,10 @@ import { ArrowUpRight } from 'lucide-react'
 
 const contactItems = [
   { label: 'E-mail',    value: 'jo.yejin121@gmail.com',  href: 'mailto:jo.yejin121@gmail.com' },
-  { label: 'LinkedIn',  value: 'linkdin.com/jjine',       href: 'https://linkedin.com/in/jjine' },
-  { label: 'Behance',   value: 'behance.net/jjine',       href: 'https://behance.net/jjine' },
-  { label: 'brunch',    value: 'contact@jji.kr',          href: 'https://brunch.co.kr/@jjine' },
-  { label: 'Instagram', value: '@',                        href: 'https://instagram.com/' },
+  { label: 'LinkedIn',  value: 'linkdin.com/in/예진-조',       href: 'https://linkedin.com/in/예진-조-75bb002b4' },
+  { label: 'Behance',   value: 'behance.net/jjine17c',       href: 'https://www.behance.net/jjined17c' },
+  { label: 'brunch',    value: '예진',          href: 'https://brunch.co.kr/@ebf20674d3f546c' },
+  { label: 'Instagram', value: '@jine121',                        href: 'https://instagram.com/jine121' },
 ]
 
 export default function ContactPage() {
