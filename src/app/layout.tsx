@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     description: '프로덕트 매니저이자 UX/UI 디자이너 조예진의 포트폴리오입니다.',
     siteName: 'Jo yejin Portfolio',
   },
+  alternates: {
+    canonical: 'https://career.jji.kr',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
