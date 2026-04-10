@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://space.jji.kr
+Host: https://career.jji.kr
 
 # Sitemaps
-Sitemap: https://space.jji.kr/sitemap.xml
+Sitemap: https://career.jji.kr/sitemap.xml
