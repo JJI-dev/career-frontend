@@ -4,9 +4,9 @@ import { motion } from 'framer-motion'
 import { useState, useEffect, useRef } from 'react'
 import { ArrowLeft, Share2, ArrowUp } from 'lucide-react'
 import Link from 'next/link'
-import { articles, getArticle } from '../data/articles-content'
+import { articles, getArticleBySlug } from '../data/articles-content'
 
-interface Props { articleId: string }
+interface Props { articleSlug: string }
 
 function parseMd(raw: string): string {
   const md = raw.replace(/^\s*/m, '').replace(/^---[\s\S]*?---\s*/m, '').trim()
@@ -19,7 +19,7 @@ function isRealHtmlContent(text: string): boolean {
   if (!text || text.trim().length < 20) return false; if (text.includes('__NEXT_DATA__')) return false; const mdPatterns = /^#{1,3} /m; if (mdPatterns.test(text)) return false; return /<[a-z][\s\S]*>/i.test(text)
 }
 
-export default function ArticleDetailClient({ articleId }: Props) {
+export default function ArticleDetailClient({ articleSlug }: Props) {
   const [showTop, setShowTop] = useState(false)
   const [toastVisible, setToastVisible] = useState(false)
   const [content, setContent] = useState('')
@@ -29,7 +29,7 @@ export default function ArticleDetailClient({ articleId }: Props) {
 
   const [lightboxImg, setLightboxImg] = useState<string | null>(null)
 
-  const article = getArticle(articleId)
+  const article = getArticleBySlug(articleSlug)
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400)
@@ -41,7 +41,8 @@ export default function ArticleDetailClient({ articleId }: Props) {
     const load = async () => {
       for (const ext of ['html', 'md']) {
         try {
-          const res = await fetch(`/content/articles/article-${articleId}.${ext}`)
+          if (!article) return
+          const res = await fetch(`/content/articles/article-${article.id}.${ext}`)
           if (!res.ok) continue
           const text = await res.text()
           if (!text || text.includes('__NEXT_DATA__')) continue
@@ -51,7 +52,7 @@ export default function ArticleDetailClient({ articleId }: Props) {
       }
     }
     load()
-  }, [articleId])
+  }, [article?.id])
 
   useEffect(() => {
     if (!isHtml) return
@@ -73,7 +74,7 @@ export default function ArticleDetailClient({ articleId }: Props) {
 
   if (!article) return <div>Not found</div>
 
-  const idx = articles.findIndex(a => a.id === articleId)
+  const idx = articles.findIndex(a => a.slug === articleSlug)
   const prev = idx > 0 ? articles[idx - 1] : null
   const next = idx < articles.length - 1 ? articles[idx + 1] : null
 
@@ -186,8 +187,8 @@ export default function ArticleDetailClient({ articleId }: Props) {
               ))}
             </div>
             <div className="flex items-start justify-between gap-4">
-              {prev ? <Link href={`/article/${prev.id}`} className="flex items-center gap-2 hover:opacity-60 transition-opacity" style={{ fontSize: '13px', letterSpacing: '-0.04em', color: '#444', maxWidth: '45%' }}><ArrowLeft className="h-3.5 w-3.5 flex-shrink-0" /><span className="line-clamp-2">{prev.title}</span></Link> : <div />}
-              {next ? <Link href={`/article/${next.id}`} className="flex items-center gap-2 hover:opacity-60 transition-opacity text-right" style={{ fontSize: '13px', letterSpacing: '-0.04em', color: '#444', maxWidth: '45%' }}><span className="line-clamp-2">{next.title}</span><ArrowLeft className="h-3.5 w-3.5 flex-shrink-0 rotate-180" /></Link> : <div />}
+              {prev ? <Link href={`/article/${prev.slug}`} className="flex items-center gap-2 hover:opacity-60 transition-opacity" style={{ fontSize: '13px', letterSpacing: '-0.04em', color: '#444', maxWidth: '45%' }}><ArrowLeft className="h-3.5 w-3.5 flex-shrink-0" /><span className="line-clamp-2">{prev.title}</span></Link> : <div />}
+              {next ? <Link href={`/article/${next.slug}`} className="flex items-center gap-2 hover:opacity-60 transition-opacity text-right" style={{ fontSize: '13px', letterSpacing: '-0.04em', color: '#444', maxWidth: '45%' }}><span className="line-clamp-2">{next.title}</span><ArrowLeft className="h-3.5 w-3.5 flex-shrink-0 rotate-180" /></Link> : <div />}
             </div>
           </div>
         </div>

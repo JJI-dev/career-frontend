@@ -15,7 +15,7 @@ export default function HomePage() {
         <div className="max-w-8xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
             <h1 style={{ fontSize: 'clamp(48px, 6.5vw, 90px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.15, color: '#0a0a0a', textDecoration: 'underline', textDecorationThickness: '2px', textUnderlineOffset: '6px' }} className="mb-10">
-              요구사항 정의부터 런칭·운영까지, 웹·앱 서비스 5개 프로젝트를 End-to-End로 리드한 PM입니다.
+              요구사항 정의부터 런칭·운영까지, 웹·앱 서비스 5개 프로젝트를 End-to-End로 리드해왔습니다.
             </h1>
             <p style={{ fontSize: '24px', fontWeight: 400, letterSpacing: '-0.04em', lineHeight: 1.7, color: '#3a3a3a', maxWidth: '1800px' }}>
               웹 · 모바일 서비스 5건 이상의 End-to-End 라이프사이클 (기획-개발-출시-운영) 전반을 직접 주도하며
@@ -40,7 +40,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {featuredProjects.map((project, index) => (
               <motion.div key={project.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 * index + 0.3 }} className="group hover-animate cursor-pointer">
-                <Link href={`/project/${project.id}`} className="block">
+                <Link href={`/project/${project.slug}`} className="block">
                   {/* ★ 썸네일 이미지 적용 */}
                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-6 project-image relative" style={{ background: '#f5f5f5', border: '1px solid #e8e8e8' }}>
                     {project.thumbnail ? (

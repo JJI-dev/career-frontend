@@ -1,23 +1,46 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import type { Metadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import { getProject, getAllProjectIds } from '../data/projects-content'
+import { getProjectBySlug, getAllProjectSlugs } from '../data/projects-content'
 import ProjectDetailClient from './ProjectDetailClient'
 import { notFound } from 'next/navigation'
 import './project-content.css'
 
 export function generateStaticParams() {
-  return getAllProjectIds()
+  return getAllProjectSlugs()
 }
 
-export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
-  const project = getProject(id)
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+  if (!project) return {}
+
+  return {
+    title: project.title,
+    description: project.excerpt,
+    alternates: { canonical: `/project/${project.slug}` },
+    openGraph: {
+      title: project.title,
+      description: project.excerpt,
+      url: `/project/${project.slug}`,
+      images: project.coverImage ? [project.coverImage] : undefined,
+    },
+  }
+}
+
+export default async function ProjectDetailPage({ params }: Props) {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
   
   if (!project) notFound()
 
-  const filePath = path.join(process.cwd(), 'content/projects', `project-${id}.mdx`)
+  const filePath = path.join(process.cwd(), 'content/projects', `project-${project.id}.mdx`)
   let mdxContent = ''
 
   try {

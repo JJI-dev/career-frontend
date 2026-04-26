@@ -32,7 +32,7 @@ export default function ProjectsListClient({ allProjects }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
             {filtered.map((project, i) => (
               <motion.article key={project.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 * i }} className="group hover-animate cursor-pointer">
-                <Link href={`/project/${project.id}`} className="block">
+                <Link href={`/project/${project.slug}`} className="block">
                   {/* ★ 리스트 썸네일 적용 */}
                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 project-image relative" style={{ background: '#f5f5f5'}}>
                     {project.thumbnail ? (

@@ -59,7 +59,7 @@ export default function ProjectDetailClient({ project, children }: Props) {
   }, []);
 
   // 이전/다음 프로젝트 찾기
-  const idx = projects.findIndex(p => p.id === project.id)
+  const idx = projects.findIndex(p => p.slug === project.slug)
   const prev = idx > 0 ? projects[idx - 1] : null
   const next = idx < projects.length - 1 ? projects[idx + 1] : null
 
@@ -127,12 +127,12 @@ export default function ProjectDetailClient({ project, children }: Props) {
           {/* 이전/다음 글 네비게이션 */}
           <div className="flex justify-between items-center pt-8 mb-8" style={{ borderTop: '1px solid #e0e0e0' }}>
             {prev ? (
-              <Link href={`/project/${prev.id}`} className="flex items-center gap-2 text-gray-500 hover:text-black transition-colors" style={{ fontSize: '13px', letterSpacing: '-0.04em' }}>
+              <Link href={`/project/${prev.slug}`} className="flex items-center gap-2 text-gray-500 hover:text-black transition-colors" style={{ fontSize: '13px', letterSpacing: '-0.04em' }}>
                 <ArrowLeft className="h-3.5 w-3.5" />{prev.title}
               </Link>
             ) : <div />}
             {next ? (
-              <Link href={`/project/${next.id}`} className="flex items-center gap-2 text-gray-500 hover:text-black transition-colors" style={{ fontSize: '13px', letterSpacing: '-0.04em' }}>
+              <Link href={`/project/${next.slug}`} className="flex items-center gap-2 text-gray-500 hover:text-black transition-colors" style={{ fontSize: '13px', letterSpacing: '-0.04em' }}>
                 {next.title}<ArrowLeft className="h-3.5 w-3.5 rotate-180" />
               </Link>
             ) : <div />}

@@ -32,7 +32,7 @@ export default function ArticlesListClient({ allArticles }: Props) {
           <div className="space-y-0">
             {filtered.map((article, i) => (
               <motion.article key={article.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.07 * i }} className="group" style={{ transition: 'transform 0.3s ease' }} onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-4px)')} onMouseLeave={e => (e.currentTarget.style.transform = 'translateY(0)')}>
-                <Link href={`/article/${article.id}`} className="flex gap-8 py-8" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', display: 'flex' }}>
+                <Link href={`/article/${article.slug}`} className="flex gap-8 py-8" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', display: 'flex' }}>
                   {/* ★ 리스트 썸네일 적용 */}
                   <div className="flex-shrink-0 rounded-lg overflow-hidden flex items-center justify-center relative" style={{ width: '240px', height: '160px', background: '#f5f5f5', }}>
                     {article.thumbnail ? (
