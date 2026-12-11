@@ -195,7 +195,7 @@ export function HomeBlog({ articles }: { articles: Article[] }) {
               <span className="hm-post-meta">{a.category}<br />({a.date.split('-').join('.')})</span>
               <span className="hm-post-title">{a.title}</span>
               <span className="hm-post-thumb" style={{ background: a.color || 'var(--c-ph)' }}>
-                {a.thumbnail && <Image src={a.thumbnail} alt="" fill sizes="14vw" />}
+                {a.thumbnail && <Image src={a.thumbnail} alt="" fill unoptimized />}
               </span>
             </Link>
           </motion.li>
