@@ -17,6 +17,7 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  { id: '4', slug: 'ai-prompt-planning', title: 'AI 프롬프트는 어떻게 써야할까? - 기획편', excerpt: '프롬프트를 잘 쓰기 위한 기본 원칙을 정리합니다.', category: 'PM', date: '2026-11-20', readTime: '3분', tags: ['AI', '프롬프트'], featured: false, thumbnail: '', color: '#B31B1B' },
   {
     id: '3',
     slug: 'sql-for-pm',
