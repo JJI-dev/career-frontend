@@ -45,20 +45,6 @@ export const articles: Article[] = [
     color: '#0048FF',
     textColor: '#FFFFFF',
   },
-  {
-    id: '1',
-    slug: 'importance-of-user-research-in-ux-design',
-    title: 'UX 디자인에서 사용자 리서치의 중요성',
-    excerpt: '좋은 디자인의 출발점은 사용자를 이해하는 것입니다. 사용자 리서치를 통해 진짜 문제를 찾고 해결하는 방법에 대해 이야기합니다.',
-    category: 'Design',
-    date: '2025-12-12',
-    readTime: '5분',
-    tags: ['UI', 'UI UX'],
-    featured: true,
-    thumbnail: '', 
-    coverImage: '',
-    color: '#B31B1B',
-  },
 ]
 
 export function getArticleBySlug(slug: string): Article | undefined {

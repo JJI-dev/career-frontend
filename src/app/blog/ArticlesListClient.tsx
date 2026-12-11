@@ -52,7 +52,7 @@ export default function ArticlesListClient({ allArticles }: { allArticles: Artic
                   {a.tags.length > 0 && <span className="bl-tags">{a.tags.map(t => `#${t}`).join('  ')}</span>}
                 </span>
                 <span className="bl-thumb" style={{ background: a.color || 'var(--c-ph)' }}>
-                  {a.thumbnail && <Image src={a.thumbnail} alt="" fill sizes="18vw" />}
+                  {a.thumbnail && <Image src={a.thumbnail} alt="" fill quality={90} sizes="(max-width: 768px) 90vw, 18vw" />}
                 </span>
               </Link>
             </motion.li>
