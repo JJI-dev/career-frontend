@@ -121,7 +121,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         hero="cover"
         showDate={false}
         labels={{ toc: '목차' }}
-        backLink={{ href: '/blog', label: '← 아티클 목록으로' }}
+        backLink={{ href: '/blog', label: '← 목록으로' }}
       >
         <MDXRemote source={content} />
       </PostDetail>
