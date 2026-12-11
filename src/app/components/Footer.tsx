@@ -1,14 +1,8 @@
+'use client'
+
+import { SiteFooter } from '@jji/ui'
+
+/* 공통 푸터 (@jji/ui SiteFooter — jji.kr 서브 페이지 푸터 기준) */
 export default function Footer() {
-  return (
-    <footer className="w-full border-t border-black/10">
-      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16 py-8">
-        <p
-          className="text-xs text-gray-400 text-center tracking-[-0.04em]"
-          style={{ letterSpacing: '-0.04em' }}
-        >
-          © COPYRIGHT 2026 JJI.WORKS ALL RIGHT RESERVED
-        </p>
-      </div>
-    </footer>
-  )
+  return <SiteFooter current="CAREER" title="JO-YEJIN" label="Career" email="yejin@jji.kr" />
 }

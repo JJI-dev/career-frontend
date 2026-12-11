@@ -1,121 +1,51 @@
 'use client'
 
+/*
+  헤더 — 시안: Jo yejin | Product/Design/Flow/Dev | Work(개수) · About · Blog · Contact | yejin@jji.kr · Korea 시계
+  - 위치는 화면 폭 비율 기준(시안 3장 공통): 역할 14%, 메뉴 오른쪽 끝 57.2%, 메일 · 시계 오른쪽 끝 92.5%
+  - 고정하지 않고 페이지와 함께 스크롤 (레퍼런스 dothings처럼) — 메뉴가 4줄이라 고정하면 내용을 많이 가림
+  - 모바일: 왼쪽 이름 · 역할, 오른쪽 메뉴 (메일 · 시계는 숨김)
+*/
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { projects } from '../work/data/projects-content'
+import { useKoreaClock } from './useKoreaClock'
+import { articles } from '../blog/data/articles-content'
+
+export const EMAIL = 'yejin@jji.kr'
+
+const NAV = [
+  { label: 'Work', href: '/work', count: projects.length },
+  { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog', count: articles.length },
+  { label: 'Contact', href: '/contact' },
+]
 
 export default function Header() {
-  const pathname = usePathname()
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const navigation = [
-    { name: 'HOME',    href: '/' },
-    { name: 'ABOUT',   href: '/about' },
-    { name: 'PROJECT', href: '/project' },
-    { name: 'ARTICLE', href: '/article' },
-    { name: 'CONTACT', href: '/contact' },
-  ]
-
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+  const pathname = usePathname() || '/'
+  const time = useKoreaClock()
 
   return (
-    <header
-      style={{ letterSpacing: '-0.04em' }}
-      className="fixed top-0 left-0 right-0 z-50 w-full"
-    >
-      {/* Backdrop — only visible when scrolled, no border flash */}
-      <div
-        className="absolute inset-0 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: 'rgba(255,255,255,0.75)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          opacity: scrolled ? 1 : 0,
-        }}
-      />
+    <header className="cr-header">
+      <Link href="/" className="cr-h-name">Jo yejin</Link>
+      <p className="cr-h-role">Product/Design/Flow/Dev</p>
 
-      <div className="relative flex items-center justify-center h-[68px] px-8 md:px-12 lg:px-16">
+      <nav className="cr-h-nav" aria-label="주요 메뉴">
+        {NAV.map(n => {
+          const active = pathname === n.href || pathname.startsWith(n.href + '/')
+          return (
+            <Link key={n.href} href={n.href} className={`cr-h-link${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined}>
+              <span className="cr-h-label">{n.label}</span>
+              {n.count !== undefined && <sup aria-label={`${n.count}개`}>{n.count}</sup>}
+            </Link>
+          )
+        })}
+      </nav>
 
-        {/* Single pill: Jo yejin | sep | nav items */}
-        <div className="hidden md:flex items-center border border-black/12 rounded-full bg-white/60 backdrop-blur-sm"
-          style={{ padding: '8px 24px', gap: 0 }}
-        >
-          {/* Logo */}
-          <Link
-            href="/"
-            className="text-[13px] font-medium text-black hover:opacity-60 transition-opacity pr-40"
-            style={{ letterSpacing: '-0.04em' }}
-          >
-            Jo yejin
-          </Link>
-
-          {/* Separator */}
-          {/* <div style={{ width: 1, height: 16, background: 'rgba(0,0,0,0.15)', marginRight: 24 }} /> */}
-
-          {/* Nav links with | separators */}
-          {navigation.map((item, i) => (
-            <div key={item.name} className="flex items-center">
-              <Link
-                href={item.href}
-                className="transition-colors"
-                style={{
-                  fontSize: '12px',
-                  fontWeight: isActive(item.href) ? 700 : 400,
-                  letterSpacing: '-0.04em',
-                  color: isActive(item.href) ? '#0a0a0a' : '#888',
-                }}
-              >
-                {item.name}
-              </Link>
-              {i < navigation.length - 1 && (
-                <span style={{ margin: '0 16px', color: 'rgba(0,0,0,0.2)', fontSize: '12px' }}>|</span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: logo left + burger right */}
-        <div className="md:hidden flex items-center justify-between w-full">
-          <Link href="/" className="text-sm font-medium text-black" style={{ letterSpacing: '-0.04em' }}>
-            Jo yejin
-          </Link>
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2">
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+      <div className="cr-h-info">
+        <a href={`mailto:${EMAIL}`} className="cr-h-mail">{EMAIL}</a>
+        <span>Korea <time suppressHydrationWarning>{time}</time></span>
       </div>
-
-      {/* Mobile dropdown */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl py-6" style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-          <nav className="flex flex-col items-center gap-5">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-                style={{
-                  fontSize: '14px',
-                  fontWeight: isActive(item.href) ? 700 : 400,
-                  letterSpacing: '-0.04em',
-                  color: isActive(item.href) ? '#0a0a0a' : '#888',
-                }}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
     </header>
   )
 }

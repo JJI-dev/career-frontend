@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "jji-dev next dev",
+    "ui:update": "npm uninstall @jji/ui && npm install github:JJI-dev/JJI-ui#semver:^0",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -12,6 +13,7 @@
     "postbuild": "next-sitemap"
   },
   "dependencies": {
+    "@jji/ui": "github:JJI-dev/JJI-ui#semver:^0",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.0",
     "framer-motion": "^12.23.6",

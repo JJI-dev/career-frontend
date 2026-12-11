@@ -48,63 +48,38 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  // 프로덕션 서버 모드 (export 제거!)
   reactStrictMode: true,
   trailingSlash: true,
-  
-  // 메모리 최적화 - 핵심!
   productionBrowserSourceMaps: false,
-  
-  // 이미지 최적화 켜기
+
   images: {
     formats: ['image/webp'],
     minimumCacheTTL: 60,
-    deviceSizes: [640, 750, 1080],
-    imageSizes: [16, 32, 48],
+    // 최대 1080px이면 화면 폭 이미지(상세 대표 사진 · 전체 폭 이미지)가 레티나에서 2배 넘게 늘어나 흐려짐 → Next 기본값으로
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  
-  // 프로덕션에서 console 제거
+
   compiler: {
     removeConsole: true,
   },
-  
-  // 빌드 최적화
+
+  // 폴더명을 헤더 메뉴(Work · Blog)에 맞춰 바꾼 뒤, 예전 주소(이력서·외부 링크)는 새 주소로 영구 이동
+  async redirects() {
+    return [
+      { source: '/project', destination: '/work', permanent: true },
+      { source: '/project/:path*', destination: '/work/:path*', permanent: true },
+      { source: '/article', destination: '/blog', permanent: true },
+      { source: '/article/:path*', destination: '/blog/:path*', permanent: true },
+    ]
+  },
+
   eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
     ignoreBuildErrors: true,
   },
-  
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-      }
-      
-      // 청크 최적화
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            commons: {
-              name: 'commons',
-              chunks: 'all',
-              minChunks: 2,
-            },
-          },
-        },
-        minimize: true,
-      }
-    }
-    
-    return config
-  },
-
 }
 
 export default nextConfig

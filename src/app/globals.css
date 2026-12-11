@@ -33,22 +33,42 @@
     color: #fff;
   }
 
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #f5f5f5; }
-  ::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #999; }
+  /* ── 스크롤바 (itddaa 참고: 검정 · 둥근 끝, 두께 10px) — ne · mo · jji · space · career 공통 ──
+     ※ Chrome 121+는 scrollbar-width/scrollbar-color가 있으면 ::-webkit-scrollbar를 무시하므로
+       표준 속성은 ::-webkit-scrollbar를 모르는 브라우저(Firefox)에만 적용 */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #0a0a0a; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #333; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #0a0a0a transparent; }
+  }
 }
 
 /* ── Cursor ── */
 .cursor-effect {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 18px;
   height: 18px;
   background: rgba(0,0,0,0.85);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  transition: transform 0.15s ease, background 0.15s ease;
+  opacity: 1;
+  transform: translate3d(-50px, -50px, 0) scale(1);
+  will-change: transform, opacity;
+  transition: opacity 0.1s ease, background 0.1s ease;
+}
+
+.cursor-effect.is-pressed {
+  opacity: 0.85;
+}
+
+.cursor-effect.is-hidden {
+  opacity: 0;
 }
 
 /* ── Hover animations ── */
@@ -136,3 +156,14 @@
 }
 .fade-up { animation: fadeUp 0.7s ease-out forwards; }
 
+/* ── @jji/ui 공통 컴포넌트 — career 톤 ── */
+.jji-pd {
+  --black: #0a0a0a;
+  --jji-accent: #0a0a0a;
+  --jji-pd-category-color: #888;
+  /* 헤더가 고정이 아니라서 목차 등 sticky 기준은 화면 위에서 살짝 띄움 */
+  --header-h: 24px;
+  /* 커버는 헤더 뒤까지 끌어올려 헤더가 커버 위에 겹치게 (사이트 헤더 높이만큼) */
+  --jji-pd-cover-offset: var(--site-header-h, 0px);
+}
+/* 커버 높이는 @jji/ui 기본값(career 기준 = 34vw + 헤더 높이)이 모든 사이트 공통 */

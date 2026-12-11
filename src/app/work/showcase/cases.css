@@ -1,0 +1,102 @@
+/* ──────────────────────────────────────────────────────────────
+   프로젝트 상세 — 첫 화면 3종 + Intro 줄 + 공통 줄 · 다음 프로젝트
+   글자는 사이트처럼 가볍게 (영문 Zalando Sans 400, 한글 Pretendard 400~500)
+────────────────────────────────────────────────────────────── */
+.cs-ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+.cs-ch > span { display: inline-block; }
+.cs-media-in { position: absolute; inset: 0; }
+.cs-media-in img { object-fit: cover; }
+
+/* ── SmileMe: Form&Fun OREO ── */
+.cs-of { padding: clamp(8px, 1vw, 20px) var(--px) 0; }
+.cs-of-meta { display: grid; grid-template-columns: 1fr auto 1fr; font-family: var(--font-en); font-size: clamp(13px, 1vw, 18px); letter-spacing: var(--ls-en); color: var(--c-sub); }
+.cs-of-meta span:nth-child(2) { font-family: var(--font-kr); letter-spacing: -0.03em; }
+.cs-of-meta span:last-child { text-align: right; }
+.cs-of-title {
+  margin: clamp(8px, 1vw, 20px) 0 clamp(16px, 1.6vw, 32px); white-space: nowrap;
+  font-family: var(--font-en); font-weight: 400; font-size: 17.4vw; line-height: 0.92; letter-spacing: var(--ls-en);
+  margin-left: -0.05em;
+}
+.cs-of-media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: clamp(8px, 0.9vw, 16px); background: #0b1530; }
+
+/* ── 밀당365: Robinhood ── */
+.cs-rh { margin-top: calc(-1 * var(--header-h)); padding: var(--header-h) var(--px) 0; background: #000; color: #e8e8e8; }
+.cs-rh-top {
+  display: grid; grid-template-columns: 26fr 24fr 50fr; align-items: start;
+  padding: clamp(28px, 4vw, 80px) 0 clamp(80px, 11vw, 220px); border-top: 1px solid #1f1f1f;
+}
+.cs-rh-label { margin: 0; font-family: var(--font-en); font-size: clamp(11px, 0.85vw, 15px); letter-spacing: 0.18em; text-transform: uppercase; color: #cfcfcf; }
+.cs-rh-cat { margin: 0; font-size: clamp(16px, 1.45vw, 28px); font-weight: 400; letter-spacing: -0.03em; }
+.cs-rh-title { margin: -0.08em 0 0; font-family: var(--font-kr); font-weight: 500; font-size: clamp(56px, 7vw, 150px); line-height: 1; letter-spacing: -0.06em; color: #ececec; }
+.cs-rh-media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+
+/* ── Remaker: No-Mercy BMW ── */
+.cs-nm { margin-top: calc(-1 * var(--header-h)); padding: var(--header-h) var(--px) 0; background: #000; color: #f2f2f2; overflow: hidden; }
+.cs-nm-head { position: relative; z-index: 0; display: flex; justify-content: center; height: clamp(60px, 7vw, 140px); overflow: visible; }
+.cs-nm-title { position: absolute; bottom: -0.42em; margin: 0; white-space: nowrap; font-family: var(--font-en); font-weight: 500; font-size: clamp(120px, 15vw, 320px); line-height: 1; letter-spacing: var(--ls-en); color: #e9e9e9; }
+.cs-nm-media { position: relative; z-index: 1; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #071211; }
+
+/* ── Intro(//프로젝트명 + 큰 문장) · Context · Role 줄 — 세 프로젝트 공통 (Remaker 방식) ── */
+.cs-rows { padding: clamp(100px, 14vw, 280px) var(--px) clamp(80px, 10vw, 200px); }
+.cs-rows.is-dark { background: #000; color: #ededed; }
+.cs-lead { display: grid; grid-template-columns: 33fr 67fr; margin-bottom: clamp(160px, 20vw, 400px); }
+.cs-lead-tag { margin: 0; padding-left: 9.5vw; font-family: var(--font-en); font-size: clamp(13px, 1vw, 18px); letter-spacing: var(--ls-en); }
+.cs-lead-tag span { color: #777; margin-right: 0.15em; }
+.cs-lead-big { margin: 0; max-width: 22em; font-size: clamp(28px, 3.3vw, 68px); font-weight: 400; line-height: 1.22; letter-spacing: -0.045em; word-break: keep-all; }
+.cs-row { display: grid; grid-template-columns: 7vw minmax(0, 1fr); column-gap: clamp(12px, 1.4vw, 28px); }
+.cs-row + .cs-row { margin-top: clamp(48px, 5.5vw, 110px); }
+.cs-row-k { margin: 0; padding-top: 0.5em; font-family: var(--font-en); font-size: clamp(12px, 0.95vw, 17px); letter-spacing: var(--ls-en); }
+.cs-row-p { margin: 0; max-width: 40em; font-size: clamp(15px, 1.15vw, 21px); line-height: 1.6; letter-spacing: -0.03em; word-break: keep-all; }
+.cs-row-team { display: inline-block; margin-top: 0.6em; color: var(--c-sub); font-size: 0.9em; }
+.cs-row-dl { display: grid; grid-template-columns: 1fr 1.6fr 1fr 1fr; gap: 0 clamp(12px, 2vw, 40px); margin: clamp(40px, 4vw, 80px) 0 0; max-width: 64vw; }
+.cs-row-dl dt { margin-bottom: 8px; font-family: var(--font-en); font-size: clamp(11px, 0.8vw, 14px); letter-spacing: var(--ls-en); color: var(--c-sub); }
+.cs-row-dl dd { margin: 0; font-size: clamp(13px, 0.92vw, 16px); line-height: 1.5; letter-spacing: -0.02em; }
+.cs-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.cs-pills li { padding: 0.7em 1.35em; border-radius: 999px; background: #efefef; font-size: clamp(13px, 0.92vw, 16px); letter-spacing: -0.02em; }
+.cs-rows.is-dark .cs-pills li { background: #1c1c1c; color: #e5e5e5; }
+.cs-rows.is-dark .cs-row-team, .cs-rows.is-dark .cs-row-dl dt { color: #8a8a8a; }
+
+/* ── 공통 줄 ── */
+.cs-bar { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--px); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); font-family: var(--font-en); font-size: clamp(13px, 1vw, 17px); letter-spacing: var(--ls-en); }
+.cs-bar.is-dark { background: #000; color: #ddd; border-color: #222; }
+.cs-bar-share { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+.cs-bar-share:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ── 공통: 다음 프로젝트 ── */
+.cs-next { position: relative; display: block; padding: clamp(60px, 8vw, 160px) var(--px) clamp(80px, 10vw, 200px); border-top: 1px solid var(--c-line); color: var(--c-ink); text-decoration: none; overflow: hidden; }
+.cs-next.is-dark { background: #000; color: #f2f2f2; border-color: #222; }
+.cs-next-row { display: flex; align-items: center; gap: 3vw; margin-top: clamp(32px, 4vw, 80px); }
+.cs-next-title { font-size: clamp(34px, 5.4vw, 116px); font-weight: 400; line-height: 1.08; letter-spacing: -0.055em; word-break: keep-all; }
+.cs-next-thumb { position: relative; flex: none; width: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--c-ph); transition: width 0.8s var(--ease-out); }
+.cs-next-thumb img { object-fit: cover; }
+.cs-next:hover .cs-next-thumb { width: clamp(180px, 20vw, 400px); }
+.cs-next-go { position: absolute; right: var(--px); bottom: clamp(80px, 10vw, 200px); font-family: var(--font-en); font-size: clamp(32px, 4vw, 80px); transition: transform 0.6s var(--ease-out); }
+.cs-next:hover .cs-next-go { transform: translateX(0.3em); }
+
+/* ── 본문(쇼케이스 섹션)도 사이트 톤으로: 라벨 (Overview) · 굵기 가볍게 ── */
+.cs-page .sc-label { gap: 0; font-family: var(--font-en); font-size: clamp(12px, 0.95vw, 17px); font-weight: 400; letter-spacing: var(--ls-en); text-transform: none; color: var(--sc-sub); }
+.cs-page .sc-label::before { content: '('; width: auto; height: auto; background: none; }
+.cs-page .sc-label::after { content: ')'; }
+.cs-page .sc-title, .cs-page .sc-statement-text, .cs-page .sc-quote-text, .cs-page .sc-compare-result { font-weight: 500; letter-spacing: -0.05em; }
+.cs-page .sc-fact-value { font-family: var(--font-en); font-weight: 300; letter-spacing: var(--ls-en); color: var(--sc-ink); font-variant-numeric: normal; }
+.cs-page .sc-point, .cs-page .sc-flow-step h3, .cs-page .sc-compare-card p, .cs-page .sc-orbit-chip, .cs-page .sc-pos-end--r, .cs-page .sc-pos-dot span, .cs-page .sc-funnel-badge { font-weight: 500; }
+.cs-page .sc-point-no, .cs-page .sc-flow-tag { font-family: var(--font-en); font-weight: 400; letter-spacing: var(--ls-en); }
+.cs-page .sc-tape-row { font-family: var(--font-en); font-weight: 500; letter-spacing: var(--ls-en); }
+.cs-page .sc-quote-mark { font-weight: 300; }
+.sc-body-wrap.is-dark { --sc-ink: #f2f2f2 !important; --sc-sub: #9a9a9a !important; --sc-line: #262626 !important; --sc-accent-soft: #151515 !important; background: #000; color: #f2f2f2; }
+.sc-body-wrap.is-dark .sc-body { color: #b9b9b9; }
+.sc-body-wrap.is-dark .sc-list li { color: #d0d0d0; }
+.sc-body-wrap.is-dark .sc-orbit-chip, .sc-body-wrap.is-dark .sc-doc-img, .sc-body-wrap.is-dark .sc-pos-note, .sc-body-wrap.is-dark .sc-point { background: #141414; color: #ddd; }
+.sc-body-wrap.is-dark .sc-flow-dot { background: #000; }
+.sc-body-wrap.is-dark .sc-tape-band--b { background: #151515; }
+/* 검정 바탕에서 흰 글자가 두꺼워 보이지 않게 — 흰 바탕과 같은 두께로 */
+.cs-rh, .cs-nm, .cs-rows.is-dark, .sc-body-wrap.is-dark, .cs-bar.is-dark, .cs-next.is-dark { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+@media (max-width: 900px) {
+  .cs-of-title { font-size: 19vw; }
+  .cs-rh-top { grid-template-columns: 1fr; row-gap: 16px; }
+  .cs-lead { grid-template-columns: 1fr; row-gap: 20px; }
+  .cs-lead-tag { padding-left: 0; }
+  .cs-row { grid-template-columns: 1fr; row-gap: 12px; }
+  .cs-row-dl { grid-template-columns: 1fr 1fr; row-gap: 24px; max-width: none; }
+}

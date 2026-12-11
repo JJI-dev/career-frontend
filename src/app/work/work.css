@@ -1,0 +1,17 @@
+/* Work 목록 — 시안 1890 폭 기준: 좌우 여백 1.7%, 칸 사이 1.75%, 오른쪽 줄 3vw 아래로 */
+.wk { padding-bottom: clamp(100px, 10vw, 200px); }
+.wk-grid {
+  list-style: none; margin: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  column-gap: clamp(16px, 1.75vw, 36px); row-gap: clamp(56px, 5vw, 100px);
+  padding: 0 var(--px) 3vw;
+}
+.wk-card { display: block; color: inherit; text-decoration: none; transition: transform 0.6s var(--ease-out); }
+.wk-item:nth-child(even) .wk-card { transform: translateY(3vw); }
+.wk-media { position: relative; aspect-ratio: 887 / 603; overflow: hidden; background: var(--c-ph); }
+.wk-media img { object-fit: cover; transition: transform 1.1s var(--ease-out), filter 0.5s ease; }
+.wk-card:hover .wk-media img { transform: scale(1.045); }
+@media (max-width: 768px) {
+  .wk-grid { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .wk-item:nth-child(even) .wk-card { transform: none; }
+}
