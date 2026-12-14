@@ -17,6 +17,7 @@ import type { Project } from '../../work/data/projects-content'
 import type { Article } from '../../blog/data/articles-content'
 import { EMAIL } from '../Header'
 import { useKoreaClock } from '../useKoreaClock'
+import { CopyEmail } from '@jji/ui'
 
 const reveal = {
   initial: { opacity: 0, y: 36 },
@@ -218,7 +219,7 @@ export function HomeContact() {
         프로젝트 및 협업 제의는<br />언제든지 환영합니다.
       </motion.p>
       <motion.div className="hm-contact-foot" {...reveal}>
-        <a href={`mailto:${EMAIL}`} className="hm-contact-mail cr-uline">{EMAIL}</a>
+        <CopyEmail email={EMAIL} className="hm-contact-mail cr-uline" />
         <BracketLink href="/contact">Contact</BracketLink>
       </motion.div>
     </section>

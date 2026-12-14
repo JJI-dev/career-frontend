@@ -11,6 +11,7 @@ import { usePathname } from 'next/navigation'
 import { projects } from '../work/data/projects-content'
 import { useKoreaClock } from './useKoreaClock'
 import { articles } from '../blog/data/articles-content'
+import { CopyEmail } from '@jji/ui'
 
 export const EMAIL = 'yejin@jji.kr'
 
@@ -43,7 +44,7 @@ export default function Header() {
       </nav>
 
       <div className="cr-h-info">
-        <a href={`mailto:${EMAIL}`} className="cr-h-mail">{EMAIL}</a>
+        <CopyEmail email={EMAIL} className="cr-h-mail" tip="below" />
         <span>Korea <time suppressHydrationWarning>{time}</time></span>
       </div>
     </header>

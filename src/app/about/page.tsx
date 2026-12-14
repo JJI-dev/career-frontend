@@ -16,6 +16,7 @@ import { EMAIL } from '../components/Header'
 import BracketLink from '../components/BracketLink'
 import { useKoreaClock } from '../components/useKoreaClock'
 import './about.css'
+import { CopyEmail } from '@jji/ui'
 
 const STORY = 'B2B 서비스 기획 및 고객사 커뮤니케이션 총괄, 모바일 서비스 정책 수립 및 사용자 플로우 설계'
 /* Story 본문 — 사이트에 이미 있는 경력 · 프로젝트 내용으로 작성 (필요하면 문장만 고쳐 쓰면 됨) */
@@ -264,7 +265,7 @@ function Cta() {
       </div>
       <motion.p className="ab-cta-text" {...reveal}>프로젝트 및 협업 제의는 언제든지 환영합니다.<br />편하게 연락주세요.</motion.p>
       <motion.div className="ab-cta-foot" {...reveal}>
-        <a href={`mailto:${EMAIL}`} className="ab-cta-mail cr-uline">{EMAIL}</a>
+        <CopyEmail email={EMAIL} className="ab-cta-mail cr-uline" />
         <BracketLink href="/contact" tone="light">Contact</BracketLink>
       </motion.div>
     </section>
