@@ -17,6 +17,20 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  {
+    id: '5',
+    slug: 'native-cross-hybrid-app',
+    title: '네이티브 · 크로스플랫폼 · 하이브리드 앱 차이 한눈에 비교',
+    excerpt: '면접에서 반대로 말했던 네이티브와 크로스플랫폼. 세 가지 앱 개발 방식의 차이와 선택 기준, 기획자가 확인해야 할 것들을 정리했다.',
+    category: 'PM',
+    date: '2026-12-17',
+    readTime: '6분',
+    tags: ['앱', '네이티브', '크로스플랫폼', '하이브리드', '웹뷰', 'PM'],
+    featured: true,
+    thumbnail: '/images/articles/native-cross-hybrid-app.jpg',
+    color: '#3D2BBF',
+    textColor: '#FFFFFF',
+  },
   { id: '4', slug: 'ai-prompt-planning', title: 'AI 프롬프트는 어떻게 써야할까? - 기획편', excerpt: '프롬프트를 잘 쓰기 위한 기본 원칙을 정리합니다.', category: 'PM', date: '2026-11-20', readTime: '3분', tags: ['AI', '프롬프트'], featured: false, thumbnail: '', color: '#B31B1B' },
   {
     id: '3',

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import matter from 'gray-matter'
 import type { Metadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm' // 표(| a | b |) 등 GFM 문법
 import { notFound } from 'next/navigation'
 import { PostDetail } from '@jji/ui'
 import { articles, getArticleBySlug, getAllArticleSlugs } from '../data/articles-content'
@@ -123,7 +124,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         labels={{ toc: '목차' }}
         backLink={{ href: '/blog', label: '← 목록으로' }}
       >
-        <MDXRemote source={content} />
+        <MDXRemote source={content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
       </PostDetail>
     </>
   )
